@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yusuf David Yerimah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #faf8f5;
+      --white: #ffffff;
+      --ink: #1a1a18;
+      --mid: #5a5a56;
+      --light: #c8c4bc;
+      --accent: #b5814a;
+      --accent-light: #f0e8de;
+      --border: #e8e4de;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 3.5rem 2rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), #d4a574, var(--accent));
+    }
+
+    .initials-mark {
+      display: inline-block;
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      border: 2px solid var(--accent);
+      line-height: 72px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      animation: fadeDown 0.7s 0.1s ease both;
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 0.5rem;
+      animation: fadeDown 0.7s 0.2s ease both;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.8rem;
+      animation: fadeDown 0.7s 0.3s ease both;
+    }
+
+    .contact-bar a {
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      color: var(--mid);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+
+    .contact-bar a:hover { color: var(--accent); }
+
+    .contact-bar span.icon { font-size: 1rem; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      padding: 1rem 1.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ── MAIN LAYOUT ── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    section {
+      padding: 3.5rem 0 2.5rem;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.6s ease both;
+    }
+
+    section:last-child { border-bottom: none; }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── BIO ── */
+    .bio p {
+      font-size: 1.05rem;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+      max-width: 680px;
+    }
+
+    .bio p:last-child { margin-bottom: 0; }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-tag {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      padding: 0.45rem 1rem;
+      border-radius: 2px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    /* ── EDUCATION ── */
+    .edu-list { display: flex; flex-direction: column; gap: 1.6rem; }
+
+    .edu-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.3rem 1rem;
+      padding-left: 1rem;
+      border-left: 2px solid var(--accent-light);
+      transition: border-color 0.2s;
+    }
+
+    .edu-item:hover { border-left-color: var(--accent); }
+
+    .edu-degree {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .edu-school {
+      font-size: 0.85rem;
+      color: var(--mid);
+      grid-column: 1 / -1;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; gap: 2rem; }
+
+    .exp-item {
+      padding-left: 1rem;
+      border-left: 2px solid var(--accent-light);
+      transition: border-color 0.2s;
+    }
+
+    .exp-item:hover { border-left-color: var(--accent); }
+
+    .exp-role {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .exp-company {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .exp-desc {
+      font-size: 0.9rem;
+      color: var(--mid);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.78rem;
+      color: var(--light);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav a { padding: 0.8rem 0.8rem; font-size: 0.7rem; letter-spacing: 0.08em; }
+      .edu-item { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="initials-mark">YDY</div>
+    <h1>Yusuf David Yerimah</h1>
+    <p class="tagline">Media Professional &nbsp;·&nbsp; Transitioning into Tech &amp; AI</p>
+    <div class="contact-bar">
+      <a href="mailto:yerimahyusuf@gmail.com">
+        <span class="icon">✉</span> yerimahyusuf@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/YDYerimah" target="_blank">
+        <span class="icon">in</span> LinkedIn &nbsp;·&nbsp; yerimah1@yahoo.co.uk
+      </a>
+      <a href="https://github.com/YerimahYD" target="_blank">
+        <span class="icon">⌥</span> GitHub &nbsp;·&nbsp; github.com/YerimahYD
+      </a>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
+  </nav>
+
+  <main>
+
+    <!-- ABOUT -->
+    <section id="about" class="bio">
+      <p class="section-label">About</p>
+      <p>
+        I am a media and communications professional with years of experience leading creative production at an international level — currently making a deliberate and purposeful transition into software development and artificial intelligence.
+      </p>
+      <p>
+        As Head of Media and Production at Koinonia Global, I have directed films, led broadcast teams, and managed end-to-end production workflows across TV, radio, and digital platforms. That career has sharpened my ability to lead under pressure, communicate complex ideas clearly, and deliver high-quality output — skills I now bring into my technical journey.
+      </p>
+      <p>
+        I am actively building expertise in Python, Django, data science, and machine learning — combining studies at Imperial College London and hands-on bootcamp training — with the goal of working at the intersection of AI and human-centred technology. My transition is not a departure from my past; it is an evolution of it.
+      </p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <p class="section-label">Skills</p>
+      <div class="skills-grid">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">Django</span>
+        <span class="skill-tag">Machine Learning</span>
+        <span class="skill-tag">Artificial Intelligence</span>
+        <span class="skill-tag">Data Science</span>
+        <span class="skill-tag">Git &amp; GitHub</span>
+        <span class="skill-tag">Film Making</span>
+        <span class="skill-tag">Photo Journalism</span>
+        <span class="skill-tag">Directing</span>
+        <span class="skill-tag">TV Presentation</span>
+        <span class="skill-tag">Radio Presentation</span>
+        <span class="skill-tag">Creative Production</span>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <p class="section-label">Education</p>
+      <div class="edu-list">
+
+        <div class="edu-item">
+          <span class="edu-degree">Software Engineering Bootcamp</span>
+          <div class="edu-school">Imperial College London &nbsp;·&nbsp; United Kingdom</div>
+        </div>
+
+        <div class="edu-item">
+          <span class="edu-degree">AI &amp; Machine Learning</span>
+          <div class="edu-school">Imperial College London &nbsp;·&nbsp; United Kingdom</div>
+        </div>
+
+        <div class="edu-item">
+          <span class="edu-degree">Master of Business Administration (MBA)</span>
+          <div class="edu-school">Rome Business School &nbsp;·&nbsp; Rome, Italy</div>
+        </div>
+
+        <div class="edu-item">
+          <span class="edu-degree">Data Science</span>
+          <div class="edu-school">Neo-Cloud &nbsp;·&nbsp; Abuja, Nigeria</div>
+        </div>
+
+        <div class="edu-item">
+          <span class="edu-degree">Bachelor of Library &amp; Information Science (BLIS)</span>
+          <div class="edu-school">Ahmadu Bello University (ABU) &nbsp;·&nbsp; Zaria, Nigeria</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <p class="section-label">Experience</p>
+      <div class="exp-list">
+
+        <div class="exp-item">
+          <div class="exp-role">Head of Media and Production</div>
+          <div class="exp-company">Koinonia Global</div>
+          <div class="exp-desc">Led all creative and technical production operations across TV, radio, and digital platforms. Responsibilities included directing films, managing photo journalism projects, overseeing broadcast presentations, and coordinating end-to-end production workflows for an international audience.</div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-role">Career Transition into Tech &amp; AI</div>
+          <div class="exp-company">Self-directed &nbsp;·&nbsp; Ongoing</div>
+          <div class="exp-desc">Deliberately pivoting from a successful media career into software development and artificial intelligence. Currently acquiring hands-on skills in Python, Django, HTML/CSS, data science, and machine learning — combining structured bootcamp training with academic programmes at Imperial College London. The goal is to bring creative and strategic thinking from a media background into building intelligent, impactful technology.</div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2026 Yusuf David Yerimah &nbsp;·&nbsp; Built with HTML &amp; CSS &nbsp;·&nbsp; Hosted on GitHub Pages
+  </footer>
+
+</body>
+</html>
